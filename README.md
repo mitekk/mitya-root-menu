@@ -66,8 +66,8 @@ classes (`.card`, `.card-title`, …) so new project cards can be added by copyi
 Containerized and deployed via Coolify on the mitya.dev server:
 
 1. **Build stage** (`node:22-alpine`) runs `npm ci` then `npm run build` to produce `dist/styles.css`.
-2. **Serve stage** (`nginx:alpine`) copies `index.html`, `robots.txt`, `sitemap.xml` and the compiled
-   stylesheet into the nginx web root and listens on **port 3000**.
+2. **Serve stage** (`nginx:alpine`) copies `index.html`, `robots.txt`, `sitemap.xml`, `og-image.png`
+   and the compiled stylesheet into the nginx web root and listens on **port 3000**.
 
 nginx serves the static files with a plain-text `/health` endpoint for the platform health check, and
 sets the site's security headers (CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy,
