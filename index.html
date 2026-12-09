@@ -18,14 +18,25 @@
       property="og:description"
       content="Mitya's personal hub — software developer and builder. Explore my projects: Profile, Mashov, Pool-Stars and Pulse."
     />
+    <meta property="og:site_name" content="mitya.dev" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://mitya.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="mitya.dev — software developer and builder, with cards for Profile, Mashov, Pool-Stars, Pulse and Lunaland."
+    />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Mitya — Developer & Builder" />
     <meta
       name="twitter:description"
       content="Mitya's personal hub — software developer and builder. Explore my projects: Profile, Mashov, Pool-Stars and Pulse."
     />
+    <meta name="twitter:image" content="https://mitya.dev/og-image.png" />
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -62,6 +73,8 @@
   <body
     class="min-h-screen bg-[#0f0f0f] text-[#e8e8e8] flex flex-col items-center justify-center px-5 py-14"
   >
+    <a class="skip-link" href="#main">Skip to main content</a>
+
     <!-- Layout wrapper: owns the flex gap so elements that third-party scripts
          append to <body> can't become gapped flex items and shift the page. -->
     <div class="flex w-full flex-col items-center gap-10">
@@ -76,7 +89,7 @@
 
       <!-- Projects: each <article class="card"> follows the shared template
            (see app-onboarding SKILL.md Phase 5). GitHub icon only for public repos. -->
-      <main class="projects-grid">
+      <main id="main" tabindex="-1" class="projects-grid">
         <article class="card">
           <div class="card-head">
             <a class="card-title" href="https://profile.mitya.dev" rel="noopener noreferrer">Profile</a>

@@ -49,8 +49,9 @@ is plain HTML plus the one compiled stylesheet.
 .
 ├── index.html      # the page itself — header + project card grid
 ├── src/input.css   # Tailwind v4 source: @theme + the .card component layer
-├── nginx.conf      # serves static files on :3000, /health -> 200
+├── nginx.conf      # serves static files on :3000, security headers, /health -> 200
 ├── Dockerfile      # node build stage -> nginx serve stage
+├── og-image.png    # 1200x630 Open Graph / Twitter card image
 ├── robots.txt      # crawler rules
 └── sitemap.xml     # sitemap for mitya.dev
 ```
@@ -68,7 +69,10 @@ Containerized and deployed via Coolify on the mitya.dev server:
 2. **Serve stage** (`nginx:alpine`) copies `index.html`, `robots.txt`, `sitemap.xml` and the compiled
    stylesheet into the nginx web root and listens on **port 3000**.
 
-nginx serves the static files with a plain-text `/health` endpoint for the platform health check.
+nginx serves the static files with a plain-text `/health` endpoint for the platform health check, and
+sets the site's security headers (CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy,
+COOP/CORP). The CSP allowlists the two inline `<script>` blocks by sha256 hash — editing either one
+in `index.html` means recomputing its hash; `nginx.conf` carries the one-liner that does it.
 Pushes to `main` auto-deploy to **[mitya.dev](https://mitya.dev)**.
 
 ## Tech stack
