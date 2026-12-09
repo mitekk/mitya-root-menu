@@ -73,6 +73,10 @@ nginx serves the static files with a plain-text `/health` endpoint for the platf
 sets the site's security headers (CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy,
 COOP/CORP). The CSP allowlists the two inline `<script>` blocks by sha256 hash — editing either one
 in `index.html` means recomputing its hash; `nginx.conf` carries the one-liner that does it.
+
+Cloudflare serves `styles.css` with `max-age=14400`, so `index.html` links it as `/styles.css?v=N`.
+Bump that `N` whenever a markup change depends on new CSS shipping with it, or returning visitors
+pair the new HTML with up to four hours of stale stylesheet.
 Pushes to `main` auto-deploy to **[mitya.dev](https://mitya.dev)**.
 
 ## Tech stack

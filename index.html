@@ -68,7 +68,11 @@
       gtag("config", "G-ZZJH0F6ED5");
     </script>
 
-    <link rel="stylesheet" href="/styles.css" />
+    <!-- ?v= is a cache buster: Cloudflare serves styles.css with
+         max-age=14400, so without it a returning visitor can pair new HTML with
+         up to 4h of stale CSS. Bump it whenever a markup change depends on new
+         CSS landing with it. -->
+    <link rel="stylesheet" href="/styles.css?v=2" />
   </head>
   <body
     class="min-h-screen bg-[#0f0f0f] text-[#e8e8e8] flex flex-col items-center justify-center px-5 py-14"
